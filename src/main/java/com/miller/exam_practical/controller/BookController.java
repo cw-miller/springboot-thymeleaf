@@ -48,6 +48,7 @@ public class BookController {
     @GetMapping("/delete/{id}")
     public String deleteBook(@PathVariable("id") int id) {
         bookService.deleteBook(id);
+
         return "redirect:/books";
     }
 }

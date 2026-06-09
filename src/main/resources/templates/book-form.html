@@ -10,17 +10,17 @@
 <h2 th:text="${book.id > 0} ? '✏️ Edit Book' : '➕ Add New Book'">Manage Book</h2>
 <hr/>
 
-<form th:action="@{/books/save}" th:object="${book}" method="POST">
-    <input type="hidden" th:field="*{id}" />
+<form th:action="@{/books/save}" method="POST">
+    <input type="hidden" th:field="${book.id}" />
 
     <div class="form-group">
         <label for="bookName">Book Title:</label>
-        <input type="text" id="bookName" th:field="*{bookName}" placeholder="Enter book title" required />
+        <input type="text" id="bookName" th:field="${book.bookName}" placeholder="Enter book title" required />
     </div>
 
     <div class="form-group">
         <label for="authorName">Author Name:</label>
-        <input type="text" id="authorName" th:field="*{authorName}" placeholder="Enter author name" required />
+        <input type="text" id="authorName" th:field="${book.authorName}" placeholder="Enter author name" required />
     </div>
 
     <br/>
